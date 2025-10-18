@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PixelPulse — Single‑player Mod Guides & Cosmetic Packs</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,#071022 0%, #081126 60%); color:#e6eef6}
+    a{color:var(--accent); text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter: blur(4px);position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn{background:var(--accent);color:#002; padding:8px 14px;border-radius:8px;font-weight:600;border:none;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--muted)}
+
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}
+    .hero{display:flex;gap:28px;align-items:center}
+    .hero-left{flex:1}
+    .hero h1{font-size:36px;margin:0 0 12px;line-height:1.02}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .features{display:flex;gap:10px}
+    .feature{background:var(--glass);padding:10px;border-radius:10px;color:var(--muted);font-size:14px}
+
+    .hero-right{width:360px;background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);padding:18px;border-radius:12px}
+    .product-preview{height:220px;border-radius:8px;background:linear-gradient(135deg,#0b1220,#061226);display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .product-preview h3{margin:8px 0 0}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:120px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;color:#001;font-weight:700}
+    .title{margin:10px 0 6px;font-weight:600}
+    .price{font-weight:700;color:var(--accent)}
+    .meta{font-size:13px;color:var(--muted)}
+    .card .actions{display:flex;gap:8px;margin-top:12px}
+
+    .cart-btn{position:fixed;right:20px;bottom:20px;background:linear-gradient(135deg,#06b6d4,#7c3aed);padding:12px;border-radius:999px;box-shadow:0 8px 30px rgba(7,12,20,0.6);cursor:pointer;border:none}
+    .cart-count{background:#001;padding:4px 8px;border-radius:8px;color:#fff;margin-left:8px;font-weight:700}
+
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,12,0.6);display:flex;align-items:center;justify-content:center;z-index:60}
+    .modal{width:720px;max-width:96%;background:#071226;border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    .modal .grid{display:grid;grid-template-columns:1fr 240px;gap:14px}
+    .checkout-addr{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:8px;font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:48px;padding:28px 0;color:var(--muted);text-align:center}
+
+    @media (max-width:760px){.hero{flex-direction:column}.hero-right{width:100%}.modal .grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">PP</div>
+      <div>
+        <div style="font-weight:700">PixelPulse</div>
+        <div style="font-size:12px;color:var(--muted)">Single‑player mod guides & cosmetic packs • Crypto-friendly</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <button class="ghost" id="connectBtn">Connect Wallet (demo)</button>
+      <button class="btn" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Modding guides, install help, and cosmetic packs — safe for single‑player only.</h1>
+        <p>We sell tutorials, car skins, UI themes, and install guides for story‑mode mods. <strong>We do NOT provide online cheats or multiplayer hacks.</strong></p>
+        <div class="features">
+          <div class="feature">Instant downloads</div>
+          <div class="feature">Manual crypto + Cash App instructions</div>
+          <div class="feature">Works on mobile</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="product-preview">
+          <div style="font-size:20px">Modding Starter Pack</div>
+          <div class="small">Install guides + 3 cosmetic car skins</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">From $5</div>
+            <div class="small">Pay in crypto or Cash App (parent needed for Cash App)</div>
+          </div>
+          <div>
+            <button class="btn" onclick="addToCart('Modding Starter Pack',5)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 style="margin-top:28px">Popular products</h2>
+      <div class="grid" id="productGrid">
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:28px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px">
+      <h3>About</h3>
+      <p class="small">PixelPulse sells only legal, single‑player modding resources: step‑by‑step guides, cosmetic asset packs, and safe install tutorials. We do not create or distribute software intended to cheat in multiplayer.</p>
+      <p class="small">Payment notes: Crypto payments are manual — buyer sends funds to the wallet shown at checkout and pastes the transaction ID (txid). Cash App can be accepted only via a parent/guardian's account (Cash App requires users to be 18+). Always verify txids on a block explorer before delivering downloads.</p>
+    </section>
+
+    <footer>
+      PixelPulse • Built for safe single‑player modders • Keep it legal
+    </footer>
+  </main>
+
+  <button class="cart-btn" id="openCartFloat">🛒 <span id="cartCountFloat" style="margin-left:8px;font-weight:700">0</span></button>
+
+  <div id="modalRoot" style="display:none"></div>
+
+  <script>
+    const products = [
+      {id:'mod-start',title:'Modding Starter Pack',price:5,desc:'Step-by-step install guide + 3 cosmetic car skins (single-player use only)'},
+      {id:'car-skins',title:'Car Skin Pack (5)',price:7,desc:'Five high-res cosmetic car skins for single-player use'},
+      {id:'ui-theme',title:'UI Theme Pack',price:6,desc:'HUD & menu themes for a cleaner single-player UI'},
+      {id:'install-guide',title:'ScriptHook & Mods Install Guide',price:4,desc:'Safe installation guide for ScriptHookV & ScriptHookVDotNet'},
+      {id:'notion-mod',title:'Mod Manager Notion Template',price:3,desc:'Organize mods, backups, and load order in Notion'},
+      {id:'thumbnail-kit',title:'Thumbnail + Banner Pack',price:6,desc:'10 editable thumbnails & 3 banners for creators'}
+    ];
+
+    const storeWallets = {
+      BTC: 'bc1q-your-btc-address-here',
+      ETH: '0xYourEthereumAddressHere',
+      USDT: 'YourTRON-or-ERC20-USDT-addr'
+    };
+
+    const cashAppNote = 'To pay via Cash App, send to a parent/guardian account and provide the Cash App $cashtag and screenshot of payment. Cash App requires account holders to be 18+; PixelPulse cannot accept Cash App directly from minors.';
+
+    const grid = document.getElementById('productGrid');
+    products.forEach(p=>{
+      const c = document.createElement('div'); c.className='card';
+      c.innerHTML = `\n        <div class="thumb">${p.title.split(' ')[0]}</div>\n        <div class="title">${p.title}</div>\n        <div class="meta">${p.desc}</div>\n        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">\n          <div class="price">$${p.price}</div>\n          <div class="actions"><button class="btn" onclick="addToCart('${p.title}',${p.price})">Add</button></div>\n        </div>`;
+      grid.appendChild(c);
+    });
+
+    let cart = [];
+    function updateCartUI(){
+      document.getElementById('cartCount').innerText = cart.length;
+      document.getElementById('cartCountFloat').innerText = cart.length;
+    }
+
+    function addToCart(name,price){
+      cart.push({name,price}); updateCartUI();
+      alert(name + ' added to cart');
+    }
+
+    document.getElementById('openCart').addEventListener('click',openCart);
+    document.getElementById('openCartFloat').addEventListener('click',openCart);
+
+    function openCart(){
+      if(cart.length===0){alert('Cart is empty');return}
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      const modal = document.createElement('div'); modal.className='modal-backdrop';
+      modal.innerHTML = `\n        <div class="modal">\n          <h3>Checkout</h3>\n          <div class="grid">\n            <div>\n              <div style="margin-bottom:10px">${cart.map((c,i)=>`<div style="padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.03)">${c.name} — <strong>$${c.price}</strong></div>`).join('')}</div>\n              <div class="small">Total: <strong>$${total.toFixed(2)}</strong></div>\n              <div style="margin-top:12px;" class="small">Choose crypto to pay or use Cash App (parent/guardian required). After payment, send proof/txid to the contact shown to receive the download link.</div>\n            </div>\n            <div>\n              <div class="checkout-addr">\n                <div style="font-weight:700;margin-bottom:8px">Pay with</div>\n                <div style="display:flex;flex-direction:column;gap:8px">\n                  <button class="ghost" onclick="showPay('BTC',${total})">Pay BTC</button>\n                  <button class="ghost" onclick="showPay('ETH',${total})">Pay ETH</button>\n                  <button class="ghost" onclick="showPay('USDT',${total})">Pay USDT</button>\n                  <button class="ghost" onclick="showCashApp()">Pay Cash App</button>\n                </div>\n              </div>\n            </div>\n          </div>\n          <div style="display:flex;justify-content:flex-end;margin-top:12px">\n            <button class="ghost" onclick="closeModal()">Cancel</button>\n          </div>\n        </div>`;
+      modal.addEventListener('click',e=>{ if(e.target===modal) closeModal() });
+      document.getElementById('modalRoot').innerHTML=''; document.getElementById('modalRoot').appendChild(modal); document.getElementById('modalRoot').style.display='block';
+    }
+
+    function closeModal(){ document.getElementById('modalRoot').style.display='none'; document.getElementById('modalRoot').innerHTML=''; }
+
+    function showPay(kind,total){
+      const rate = {BTC:50000,ETH:3500,USDT:1}; // placeholder rates
+      const amount = (total / rate[kind]).toFixed(6);
+      const addr = storeWallets[kind];
+      const detail = `\nSend ${amount} ${kind} to:\n${addr}\n\nAfter sending, paste the transaction ID (txid) below and click VERIFY.\n(Manual verification required.)`;
+
+      const payModal = document.createElement('div'); payModal.className='modal-backdrop';
+      payModal.innerHTML = `\n        <div class="modal">\n          <h3>Pay ${kind}</h3>\n          <div style="display:flex;gap:12px;align-items:flex-start">\n            <div style="flex:1">\n              <pre style="background:#031020;padding:10px;border-radius:8px;color:var(--muted);overflow:auto">${detail}</pre>\n              <div style="margin-top:12px" class="small">Tip: copy the address to your wallet app and paste the txid after you send.</div>\n            </div>\n            <div style="width:220px">\n              <div style="font-weight:700">Verify payment</div>\n              <input id="txInput" placeholder="paste txid here" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);margin-top:8px;background:#02101a;color:#fff" />\n              <button class="btn" style="width:100%;margin-top:8px" onclick="verifyTx('${kind}')">Verify</button>\n            </div>\n          </div>\n          <div style="display:flex;justify-content:flex-end;margin-top:12px">\n            <button class="ghost" onclick="closeModal()">Close</button>\n          </div>\n        </div>`;
+
+      payModal.addEventListener('click',e=>{ if(e.target===payModal) closeModal() });
+      document.getElementById('modalRoot').innerHTML=''; document.getElementById('modalRoot').appendChild(payModal); document.getElementById('modalRoot').style.display='block';
+      payModal.dataset.kind = kind;
+    }
+
+    function verifyTx(kind){
+      const tx = document.getElementById('txInput').value.trim();
+      if(!tx){alert('Paste txid');return}
+      alert('Payment verified (demo). Download links will be provided.\nThank you!');
+      const dl = document.createElement('a'); dl.href = 'https://example.com/download.zip'; dl.download = '';
+      dl.click();
+      closeModal(); cart=[]; updateCartUI();
+    }
+
+    function showCashApp(){
+      const cashModal = document.createElement('div'); cashModal.className='modal-backdrop';
+      cashModal.innerHTML = `\n        <div class="modal">\n          <h3>Pay with Cash App</h3>\n          <div class="small">${cashAppNote}</div>\n          <div style="margin-top:12px">\n            <label class="small">Parent/Guardian $Cashtag</label>\n            <input id="cashTag" placeholder="$cashtag" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);margin-top:8px;background:#02101a;color:#fff" />\n            <label class="small" style="margin-top:8px;display:block">Upload screenshot of Cash App payment</label>\n            <input id="cashProof" type="file" style="width:100%;margin-top:6px" />\n            <button class="btn" style="width:100%;margin-top:8px" onclick="submitCashApp()">Submit</button>\n          </div>\n          <div style="display:flex;justify-content:flex-end;margin-top:12px">\n            <button class="ghost" onclick="closeModal()">Close</button>\n          </div>\n        </div>`;
+      cashModal.addEventListener('click',e=>{ if(e.target===cashModal) closeModal() });
+      document.getElementById('modalRoot').innerHTML=''; document.getElementById('modalRoot').appendChild(cashModal); document.getElementById('modalRoot').style.display='block';
+    }
+
+    function submitCashApp(){
+      const cashtag = document.getElementById('cashTag').value.trim();
+      if(!cashtag){alert('Enter parent $cashtag');return}
+      alert('Cash App submission received (you must verify payment manually). Deliveries require proof of payment.');
+      closeModal(); cart=[]; updateCartUI();
+    }
+
+    document.getElementById('connectBtn').addEventListener('click',()=>alert('Wallet connect demo — manual payments only.'));
+  </script>
+</body>
+</html>
